@@ -4,17 +4,17 @@ from watchdog.events import FileSystemEventHandler
 from pathlib import Path
 from datetime import datetime
 
-from backend.app.security.quarantine import quarantine_file
-from backend.app.logging_engine.logger import log_incident
-from backend.app.logging_engine.statistics import update_statistics
-from backend.app.threat_engine.scorer import calculate_threat_score
+from app.security.quarantine import quarantine_file
+from app.logging_engine.logger import log_incident
+from app.logging_engine.statistics import update_statistics
+from app.threat_engine.scorer import calculate_threat_score
 
-from backend.app.models.threat_history import (
+from app.models.threat_history import (
     add_threat,
     add_timeline_event
 )
 
-from backend.app.models.trusted_files import (
+from app.models.trusted_files import (
     is_trusted_hash
 )
 

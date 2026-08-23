@@ -1,6 +1,6 @@
 from typing import Any, Dict
 
-from backend.app.intelligence.models.intelligence import ScrapedIntelligence
+from app.intelligence.models.intelligence import ScrapedIntelligence
 INTELLIGENCE_STORE = [] 
 
 

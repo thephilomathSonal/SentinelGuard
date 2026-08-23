@@ -1,13 +1,13 @@
 from fastapi import APIRouter, Query
 
-from backend.app.intelligence.ingestion.service import (
+from app.intelligence.ingestion.service import (
     normalize_scraped_data,
     INTELLIGENCE_STORE,
 )
 
-from backend.app.threat_engine.scorer import calculate_intelligence_score
+from app.threat_engine.scorer import calculate_intelligence_score
 
-from backend.app.intelligence.ingestion.hackernews_loader import load_hackernews
+from app.intelligence.ingestion.hackernews_loader import load_hackernews
 
 
 router = APIRouter(

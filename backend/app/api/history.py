@@ -1,12 +1,12 @@
 from fastapi import APIRouter
 
-from backend.app.models.threat_history import (
+from app.models.threat_history import (
     get_history,
     get_incident,
     add_timeline_event
 )
 
-from backend.app.models.trusted_files import (
+from app.models.trusted_files import (
     add_trusted_hash,
     get_trusted_files
 )
