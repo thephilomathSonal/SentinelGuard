@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://sentinelguard-api.onrender.com"; 
 
 let allIncidents = [];
 let previousIncidentIds = new Set();
@@ -703,7 +703,7 @@ firstHistoryLoad = false;
 
 
 // =========================================================
-// CREATE INCIDENT CARD
+// CREATE INCIDENT CARD 
 // =========================================================
 
 function createIncidentCard(
