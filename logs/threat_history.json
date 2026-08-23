@@ -1,0 +1,405 @@
+[
+    {
+        "incident_id": "F6343292",
+        "time": "2026-08-12 22:43:58",
+        "file": "history_test.exe",
+        "extension": ".exe",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "score": 85,
+        "risk": "HIGH",
+        "action": "QUARANTINE"
+    },
+    {
+        "incident_id": "09DFDC5C",
+        "time": "2026-08-17 00:25:13",
+        "file": "invoice.pdf.exe",
+        "extension": ".exe",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "score": 100,
+        "risk": "HIGH",
+        "action": "QUARANTINE",
+        "detection_reasons": [
+            {
+                "rule": "Executable File",
+                "points": 80
+            },
+            {
+                "rule": "Double Extension Detected",
+                "points": 15
+            },
+            {
+                "rule": "Empty File",
+                "points": 5
+            }
+        ]
+    },
+    {
+        "incident_id": "46A8F1E0",
+        "created_at": "2026-08-17 02:01:12",
+        "time": "2026-08-17 02:01:12",
+        "file": "timeline_test.pdf.exe",
+        "path": "C:\\CyberSecurity\\SentinelGuard\\monitored_folder\\timeline_test.pdf.exe",
+        "extension": ".exe",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "score": 100,
+        "risk": "HIGH",
+        "action": "QUARANTINE",
+        "detection_reasons": [
+            {
+                "rule": "Executable File",
+                "points": 80
+            },
+            {
+                "rule": "Double Extension Detected",
+                "points": 15
+            },
+            {
+                "rule": "Empty File",
+                "points": 5
+            }
+        ],
+        "status": "RESTORE_PENDING",
+        "timeline": [
+            {
+                "event": "FILE_DETECTED",
+                "time": "2026-08-17 02:01:12",
+                "status": "DETECTED"
+            },
+            {
+                "event": "ANALYSIS_COMPLETED",
+                "time": "2026-08-17 02:01:12",
+                "status": "ANALYZED"
+            },
+            {
+                "event": "QUARANTINE_STARTED",
+                "time": "2026-08-17 02:01:12",
+                "status": "QUARANTINE_PENDING"
+            },
+            {
+                "event": "QUARANTINED",
+                "time": "2026-08-17 02:01:12",
+                "status": "QUARANTINED"
+            },
+            {
+                "event": "RESTORE_REQUESTED",
+                "time": "2026-08-17 12:54:13",
+                "status": "RESTORE_PENDING",
+                "details": "User requested restoration review. No file was automatically restored."
+            }
+        ]
+    },
+    {
+        "incident_id": "1BE54278",
+        "created_at": "2026-08-17 13:51:12",
+        "time": "2026-08-17 13:51:12",
+        "file": "final_demo.pdf.exe",
+        "path": "C:\\CyberSecurity\\SentinelGuard\\monitored_folder\\final_demo.pdf.exe",
+        "extension": ".exe",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "score": 100,
+        "risk": "HIGH",
+        "action": "QUARANTINE",
+        "status": "QUARANTINED",
+        "detection_reasons": [
+            {
+                "rule": "Executable File",
+                "points": 80
+            },
+            {
+                "rule": "Double Extension Detected",
+                "points": 15
+            },
+            {
+                "rule": "Empty File",
+                "points": 5
+            }
+        ],
+        "timeline": [
+            {
+                "event": "FILE_DETECTED",
+                "time": "2026-08-17 13:51:12",
+                "status": "DETECTED"
+            },
+            {
+                "event": "ANALYSIS_COMPLETED",
+                "time": "2026-08-17 13:51:12",
+                "status": "ANALYZED"
+            },
+            {
+                "event": "QUARANTINE_STARTED",
+                "time": "2026-08-17 13:51:12",
+                "status": "QUARANTINE_PENDING"
+            },
+            {
+                "event": "QUARANTINED",
+                "time": "2026-08-17 13:51:12",
+                "status": "QUARANTINED"
+            }
+        ]
+    },
+    {
+        "incident_id": "EBA4E0B8",
+        "created_at": "2026-08-17 14:44:36",
+        "time": "2026-08-17 14:44:36",
+        "file": "live_test.pdf.exe",
+        "path": "C:\\CyberSecurity\\SentinelGuard\\monitored_folder\\live_test.pdf.exe",
+        "extension": ".exe",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "score": 100,
+        "risk": "HIGH",
+        "action": "QUARANTINE",
+        "status": "QUARANTINED",
+        "detection_reasons": [
+            {
+                "rule": "Executable File",
+                "points": 80
+            },
+            {
+                "rule": "Double Extension Detected",
+                "points": 15
+            },
+            {
+                "rule": "Empty File",
+                "points": 5
+            }
+        ],
+        "timeline": [
+            {
+                "event": "FILE_DETECTED",
+                "time": "2026-08-17 14:44:36",
+                "status": "DETECTED"
+            },
+            {
+                "event": "ANALYSIS_COMPLETED",
+                "time": "2026-08-17 14:44:36",
+                "status": "ANALYZED"
+            },
+            {
+                "event": "QUARANTINE_STARTED",
+                "time": "2026-08-17 14:44:36",
+                "status": "QUARANTINE_PENDING"
+            },
+            {
+                "event": "QUARANTINED",
+                "time": "2026-08-17 14:44:36",
+                "status": "QUARANTINED"
+            }
+        ]
+    },
+    {
+        "incident_id": "0BAE4A72",
+        "created_at": "2026-08-17 15:02:28",
+        "time": "2026-08-17 15:02:28",
+        "file": "live_alert.pdf.exe",
+        "path": "C:\\CyberSecurity\\SentinelGuard\\monitored_folder\\live_alert.pdf.exe",
+        "extension": ".exe",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "score": 100,
+        "risk": "HIGH",
+        "action": "QUARANTINE",
+        "status": "RESTORE_PENDING",
+        "detection_reasons": [
+            {
+                "rule": "Executable File",
+                "points": 80
+            },
+            {
+                "rule": "Double Extension Detected",
+                "points": 15
+            },
+            {
+                "rule": "Empty File",
+                "points": 5
+            }
+        ],
+        "timeline": [
+            {
+                "event": "FILE_DETECTED",
+                "time": "2026-08-17 15:02:28",
+                "status": "DETECTED"
+            },
+            {
+                "event": "ANALYSIS_COMPLETED",
+                "time": "2026-08-17 15:02:28",
+                "status": "ANALYZED"
+            },
+            {
+                "event": "QUARANTINE_STARTED",
+                "time": "2026-08-17 15:02:28",
+                "status": "QUARANTINE_PENDING"
+            },
+            {
+                "event": "QUARANTINED",
+                "time": "2026-08-17 15:02:28",
+                "status": "QUARANTINED"
+            },
+            {
+                "event": "RESTORE_REQUESTED",
+                "time": "2026-08-17 23:07:25",
+                "status": "RESTORE_PENDING",
+                "details": "User requested restoration review. No file was automatically restored."
+            }
+        ]
+    },
+    {
+        "incident_id": "E9D62BCE",
+        "created_at": "2026-08-17 15:04:33",
+        "time": "2026-08-17 15:04:33",
+        "file": "live_alert.pdf.exe",
+        "path": "C:\\CyberSecurity\\SentinelGuard\\monitored_folder\\live_alert.pdf.exe",
+        "extension": ".exe",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "score": 100,
+        "risk": "HIGH",
+        "action": "QUARANTINE",
+        "status": "QUARANTINED",
+        "detection_reasons": [
+            {
+                "rule": "Executable File",
+                "points": 80
+            },
+            {
+                "rule": "Double Extension Detected",
+                "points": 15
+            },
+            {
+                "rule": "Empty File",
+                "points": 5
+            }
+        ],
+        "timeline": [
+            {
+                "event": "FILE_DETECTED",
+                "time": "2026-08-17 15:04:33",
+                "status": "DETECTED"
+            },
+            {
+                "event": "ANALYSIS_COMPLETED",
+                "time": "2026-08-17 15:04:33",
+                "status": "ANALYZED"
+            },
+            {
+                "event": "QUARANTINE_STARTED",
+                "time": "2026-08-17 15:04:33",
+                "status": "QUARANTINE_PENDING"
+            },
+            {
+                "event": "QUARANTINED",
+                "time": "2026-08-17 15:04:33",
+                "status": "QUARANTINED"
+            }
+        ]
+    },
+    {
+        "incident_id": "C82EC2B3",
+        "created_at": "2026-08-17 15:20:16",
+        "time": "2026-08-17 15:20:16",
+        "file": "FINAL_PROOF.pdf.exe",
+        "path": "C:\\CyberSecurity\\SentinelGuard\\monitored_folder\\FINAL_PROOF.pdf.exe",
+        "extension": ".exe",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "score": 100,
+        "risk": "HIGH",
+        "action": "QUARANTINE",
+        "status": "RESTORE_PENDING",
+        "detection_reasons": [
+            {
+                "rule": "Executable File",
+                "points": 80
+            },
+            {
+                "rule": "Double Extension Detected",
+                "points": 15
+            },
+            {
+                "rule": "Empty File",
+                "points": 5
+            }
+        ],
+        "timeline": [
+            {
+                "event": "FILE_DETECTED",
+                "time": "2026-08-17 15:20:16",
+                "status": "DETECTED"
+            },
+            {
+                "event": "ANALYSIS_COMPLETED",
+                "time": "2026-08-17 15:20:16",
+                "status": "ANALYZED"
+            },
+            {
+                "event": "QUARANTINE_STARTED",
+                "time": "2026-08-17 15:20:16",
+                "status": "QUARANTINE_PENDING"
+            },
+            {
+                "event": "QUARANTINED",
+                "time": "2026-08-17 15:20:16",
+                "status": "QUARANTINED"
+            },
+            {
+                "event": "RESTORE_REQUESTED",
+                "time": "2026-08-17 15:24:51",
+                "status": "RESTORE_PENDING",
+                "details": "User requested restoration review. No file was automatically restored."
+            }
+        ]
+    },
+    {
+        "incident_id": "D7E18084",
+        "created_at": "2026-08-17 23:09:01",
+        "time": "2026-08-17 23:09:01",
+        "file": "FINAL_SENTINEL_TEST.pdf.exe",
+        "path": "C:\\CyberSecurity\\SentinelGuard\\monitored_folder\\FINAL_SENTINEL_TEST.pdf.exe",
+        "extension": ".exe",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "score": 100,
+        "risk": "HIGH",
+        "action": "QUARANTINE",
+        "status": "QUARANTINED",
+        "detection_reasons": [
+            {
+                "rule": "Executable File",
+                "points": 80
+            },
+            {
+                "rule": "Double Extension Detected",
+                "points": 15
+            },
+            {
+                "rule": "Empty File",
+                "points": 5
+            }
+        ],
+        "timeline": [
+            {
+                "event": "FILE_DETECTED",
+                "time": "2026-08-17 23:09:01",
+                "status": "DETECTED"
+            },
+            {
+                "event": "ANALYSIS_COMPLETED",
+                "time": "2026-08-17 23:09:01",
+                "status": "ANALYZED"
+            },
+            {
+                "event": "QUARANTINE_STARTED",
+                "time": "2026-08-17 23:09:01",
+                "status": "QUARANTINE_PENDING"
+            },
+            {
+                "event": "QUARANTINED",
+                "time": "2026-08-17 23:09:01",
+                "status": "QUARANTINED"
+            }
+        ]
+    }
+]

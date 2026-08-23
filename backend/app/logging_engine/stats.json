@@ -1,0 +1,9 @@
+{
+    "files_scanned": 16,
+    "threats_detected": 16,
+    "files_quarantined": 16,
+    "allowed_files": 0,
+    "high_risk": 16,
+    "medium_risk": 0,
+    "low_risk": 0
+}

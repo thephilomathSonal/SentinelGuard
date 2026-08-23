@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SentinelGuard | Endpoint Security Console</title>
+
+    <link rel="stylesheet" href="style.css?v=10">
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                🛡
+            </div>
+
+            <div>
+                <strong>SentinelGuard</strong>
+                <span>Endpoint Security</span>
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-section="overview">
+                <span>◉</span>
+                Overview
+            </button>
+
+            <button class="nav-item" data-section="incidents">
+                <span>⚠</span>
+                Incidents
+            </button>
+
+            <button class="nav-item" data-section="threats">
+                <span>⌁</span>
+                Threat Activity
+            </button>
+
+            <button class="nav-item" data-section="quarantine">
+                <span>▣</span>
+                Quarantine
+            </button>
+
+            <button class="nav-item" data-section="reports">
+                <span>▤</span>
+                Reports
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="engine-status">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>Protection Active</strong>
+                    <small>Monitoring filesystem</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         APPLICATION
+    ====================================================== -->
+
+    <main class="app">
+
+
+        <!-- HEADER -->
+
+        <header class="app-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    ENDPOINT SECURITY CONSOLE
+                </p>
+
+                <h1>
+                    Security Overview
+                </h1>
+
+                <p class="subtitle">
+                    Monitor file activity, investigate threats
+                    and review automated responses.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <div class="connection-badge">
+
+                    <span class="status-dot"></span>
+
+                    System Online
+
+                </div>
+
+                <button
+                    id="refresh-dashboard"
+                    class="icon-button"
+                    title="Refresh dashboard"
+                >
+                    ↻
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             OVERVIEW
+        ================================================== -->
+
+        <section id="overview-section" class="dashboard-section">
+
+
+            <!-- SECURITY POSTURE -->
+
+            <div class="posture-card">
+
+                <div class="posture-content">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            CURRENT SECURITY POSTURE
+                        </p>
+
+                        <h2 id="posture-title">
+                            Monitoring Active
+                        </h2>
+
+                        <p id="posture-description">
+                            SentinelGuard is monitoring the
+                            protected filesystem.
+                        </p>
+
+                    </div>
+
+
+                    <div class="posture-score">
+
+                        <div
+                            id="posture-ring"
+                            class="posture-ring"
+                        >
+
+                            <strong id="posture-score">
+                                100
+                            </strong>
+
+                            <span>
+                                POSTURE
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon green">
+                        ◉
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>
+                            Files Scanned
+                        </span>
+
+                        <strong id="files-scanned">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon red">
+                        ⚠
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>
+                            Threats Detected
+                        </span>
+
+                        <strong id="threats-detected">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon red">
+                        ▣
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>
+                            Files Quarantined
+                        </span>
+
+                        <strong id="files-quarantined">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon yellow">
+                        !
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>
+                            High Risk
+                        </span>
+
+                        <strong id="high-risk">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+
+            <!-- ACTIVITY -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            ACTIVITY
+                        </p>
+
+                        <h2>
+                            Threat Activity
+                        </h2>
+
+                    </div>
+
+                    <span class="live-badge">
+                        ● LIVE
+                    </span>
+
+                </div>
+
+
+                <div class="activity-layout">
+
+                    <div
+                        id="threat-chart"
+                        class="threat-chart"
+                    >
+                        <div class="chart-empty">
+                            Collecting threat activity...
+                        </div>
+                    </div>
+
+
+                    <div class="activity-summary">
+
+                        <div>
+
+                            <span>
+                                DETECTED
+                            </span>
+
+                            <strong id="chart-threat-count">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                QUARANTINED
+                            </span>
+
+                            <strong id="chart-quarantine-count">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                HIGH RISK
+                            </span>
+
+                            <strong id="chart-high-count">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RECENT INCIDENTS -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            INVESTIGATION QUEUE
+                        </p>
+
+                        <h2>
+                            Recent Incidents
+                        </h2>
+
+                    </div>
+
+
+                    <button
+                        id="view-all-incidents"
+                        class="text-button"
+                    >
+                        View all →
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="incident-list"
+                    class="incident-list"
+                >
+
+                    <div class="loading-state">
+                        Loading incidents...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             INCIDENTS SECTION
+        ================================================== -->
+
+        <section
+            id="incidents-section"
+            class="dashboard-section hidden-section"
+        >
+
+            <div class="section-title">
+
+                <div>
+
+                    <p class="eyebrow">
+                        INVESTIGATION
+                    </p>
+
+                    <h2>
+                        Incident History
+                    </h2>
+
+                </div>
+
+                <input
+                    id="incident-search"
+                    class="search-input"
+                    type="search"
+                    placeholder="Search incidents..."
+                >
+
+            </div>
+
+
+            <div
+                id="all-incidents"
+                class="incident-list"
+            >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             THREATS SECTION
+        ================================================== -->
+
+        <section
+            id="threats-section"
+            class="dashboard-section hidden-section"
+        >
+
+            <div class="section-title">
+
+                <div>
+
+                    <p class="eyebrow">
+                        ANALYSIS
+                    </p>
+
+                    <h2>
+                        Threat Activity
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div
+                    id="large-threat-chart"
+                    class="large-threat-chart"
+                >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             QUARANTINE SECTION
+        ================================================== -->
+
+        <section
+            id="quarantine-section"
+            class="dashboard-section hidden-section"
+        >
+
+            <div class="section-title">
+
+                <div>
+
+                    <p class="eyebrow">
+                        CONTAINMENT
+                    </p>
+
+                    <h2>
+                        Quarantine
+                    </h2>
+
+                    <p>
+                        Files automatically isolated by
+                        SentinelGuard.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="quarantine-list"
+                class="quarantine-list"
+            >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             REPORTS
+        ================================================== -->
+
+        <section
+            id="reports-section"
+            class="dashboard-section hidden-section"
+        >
+
+            <div class="section-title">
+
+                <div>
+
+                    <p class="eyebrow">
+                        EVIDENCE
+                    </p>
+
+                    <h2>
+                        Security Reports
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="report-grid">
+
+                <div class="report-card">
+
+                    <span>
+                        INCIDENTS
+                    </span>
+
+                    <strong id="report-incidents">
+                        0
+                    </strong>
+
+                    <p>
+                        Recorded security incidents.
+                    </p>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <span>
+                        QUARANTINE RATE
+                    </span>
+
+                    <strong id="report-quarantine-rate">
+                        0%
+                    </strong>
+
+                    <p>
+                        Detected files isolated by the engine.
+                    </p>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <span>
+                        HIGH-RISK RATE
+                    </span>
+
+                    <strong id="report-high-rate">
+                        0%
+                    </strong>
+
+                    <p>
+                        Threats classified as high risk.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         INCIDENT DETAIL DRAWER
+    ====================================================== -->
+
+    <div
+        id="incident-overlay"
+        class="incident-overlay hidden"
+    >
+
+        <aside class="incident-drawer">
+
+            <button
+                id="close-incident"
+                class="drawer-close"
+            >
+                ×
+            </button>
+
+
+            <p class="eyebrow">
+                SECURITY INCIDENT
+            </p>
+
+            <h2 id="detail-file-name">
+                Unknown File
+            </h2>
+
+            <p
+                id="detail-incident-id"
+                class="incident-id"
+            >
+                SG-000000
+            </p>
+
+
+            <div class="drawer-risk-row">
+
+                <span
+                    id="detail-risk"
+                    class="risk-badge high"
+                >
+                    HIGH
+                </span>
+
+                <strong id="detail-score">
+                    0/100
+                </strong>
+
+            </div>
+
+
+            <div class="detail-progress">
+
+                <div
+                    id="detail-score-fill"
+                    class="detail-progress-fill"
+                ></div>
+
+            </div>
+
+
+            <div class="drawer-section">
+
+                <p class="eyebrow">
+                    DETECTION EVIDENCE
+                </p>
+
+                <div id="detail-reasons">
+
+                    <div class="detail-placeholder">
+                        Detection evidence recorded by the engine
+                        will appear here.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="drawer-section">
+
+                <p class="eyebrow">
+                    RESPONSE
+                </p>
+
+                <div
+                    id="detail-action"
+                    class="detail-action quarantine"
+                >
+                    QUARANTINE
+                </div>
+
+            </div>
+
+
+            <div class="drawer-section">
+
+                <p class="eyebrow">
+                    FILE EVIDENCE
+                </p>
+
+
+                <div class="evidence-grid">
+
+                    <div>
+
+                        <span>
+                            Extension
+                        </span>
+
+                        <strong id="detail-extension">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Detected
+                        </span>
+
+                        <strong id="detail-time">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hash-box">
+
+                    <span>
+                        SHA-256
+                    </span>
+
+                    <code id="detail-sha256">
+                        -
+                    </code>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+
+    <script src="script.js?v=11"></script> 
+
+</body>
+
+</html> 
