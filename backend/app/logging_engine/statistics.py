@@ -1,17 +1,29 @@
 import json
 from pathlib import Path
 
-STATS_FILE = Path("backend/app/logging_engine/stats.json")
+# Always locate stats.json relative to this Python file
+STATS_FILE = Path(__file__).resolve().parent / "stats.json"
 
 
 def load_stats():
+    if not STATS_FILE.exists():
+        return {
+            "files_scanned": 0,
+            "threats_detected": 0,
+            "files_quarantined": 0,
+            "allowed_files": 0,
+            "high_risk": 0,
+            "medium_risk": 0,
+            "low_risk": 0
+        }
+
     with open(STATS_FILE, "r") as file:
         return json.load(file)
 
 
 def save_stats(stats):
     with open(STATS_FILE, "w") as file:
-        json.dump(stats, file, indent=4)
+        json.dump(stats, file, indent=4) 
 
 
 def update_statistics(risk_level, action):
