@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://sentinelguard-api.onrender.com"; 
+const API_BASE_URL = "https://sentinelguard-6jvf.onrender.com"; 
 
 let allIncidents = [];
 let previousIncidentIds = new Set();
