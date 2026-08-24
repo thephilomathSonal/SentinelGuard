@@ -4,7 +4,7 @@ from pathlib import Path
 
 router = APIRouter()
 
-STATS_FILE = Path("backend/app/logging_engine/stats.json")
+STATS_FILE = Path(__file__).resolve().parent.parent / "logging_engine" / "stats.json" 
 
 
 @router.get("/statistics")
