@@ -37,3 +37,4 @@ def root():
     } 
 app.include_router(history_router) 
 app.include_router(intelligence_router) 
+app.include_router(incidents_router) 
