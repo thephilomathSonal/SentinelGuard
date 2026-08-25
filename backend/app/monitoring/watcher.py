@@ -22,6 +22,24 @@ import time
 import os
 import hashlib
 import uuid
+import requests
+
+CLOUD_API_URL = "https://sentinelguard-6jvf.onrender.com"
+
+
+def sync_incident_to_cloud(record):
+    """Send a locally detected incident to the deployed SentinelGuard API."""
+    try:
+        response = requests.post(
+            f"{CLOUD_API_URL}/api/incidents",
+            json=record,
+            timeout=5
+        )
+        print(f"☁️ Cloud sync: HTTP {response.status_code}")
+        return response.status_code
+    except requests.RequestException as error:
+        print(f"⚠️ Cloud sync failed: {error}")
+        return None
 
 
 # ========================================================
@@ -194,63 +212,48 @@ class SentinelHandler(FileSystemEventHandler):
             # Persist trusted-file observation
             # --------------------------------------------
 
-            add_threat({
-
+            trusted_record = {
                 "incident_id": incident_id,
-
                 "created_at": current_time,
-
                 "time": current_time,
-
                 "file": file_name,
-
                 "path": file_path,
-
                 "extension": extension,
-
                 "size": size,
-
                 "sha256": file_hash,
-
                 "score": 0,
-
                 "risk": "LOW",
-
                 "action": "ALLOW",
-
                 "status": "TRUSTED",
-
                 "detection_reasons": [],
-
                 "timeline": [
-
                     {
                         "event": "FILE_DETECTED",
                         "time": current_time,
                         "status": "DETECTED"
                     },
-
                     {
                         "event": "TRUSTED_FILE_MATCH",
                         "time": current_time,
                         "status": "TRUSTED"
                     },
-
                     {
                         "event": "FILE_ALLOWED",
                         "time": current_time,
                         "status": "ALLOWED"
                     }
-
                 ]
+            }
 
-            })
-
+            add_threat(trusted_record)
 
             update_statistics(
                 "LOW",
                 "ALLOW"
             )
+
+            sync_incident_to_cloud(trusted_record)
+
 
             return
 
@@ -382,37 +385,24 @@ class SentinelHandler(FileSystemEventHandler):
         # Create incident
         # ------------------------------------------------
 
-        add_threat({
-
+        incident_record = {
             "incident_id": incident_id,
-
             "created_at": current_time,
-
             "time": current_time,
-
             "file": file_name,
-
             "path": file_path,
-
             "extension": extension,
-
             "size": size,
-
             "sha256": file_hash,
-
             "score": threat_score,
-
             "risk": risk_level,
-
             "action": action,
-
             "status": "ANALYZED",
-
             "detection_reasons": reasons,
-
             "timeline": timeline
+        }
 
-        })
+        add_threat(incident_record)
 
 
         # ------------------------------------------------
@@ -519,6 +509,8 @@ class SentinelHandler(FileSystemEventHandler):
             action
         )
 
+        sync_incident_to_cloud(incident_record)
+
 
 # ========================================================
 # START SENTINELGUARD MONITORING
@@ -563,4 +555,4 @@ except KeyboardInterrupt:
 
     observer.stop()
 
-observer.join() 
+observer.join()  

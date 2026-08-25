@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.api.incidents import router as incidents_router 
 from app.api.health import router as health_router  
 from app.api.statistics import router as statistics_router
 from app.api.history import router as history_router  
